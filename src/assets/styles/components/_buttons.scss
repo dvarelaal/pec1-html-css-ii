@@ -1,0 +1,47 @@
+@use "../variables";
+
+.button {
+  padding-inline: 20px;
+  padding-block: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+
+  &--primary {
+    background-color: variables.$brand-dark-green;
+    color: white;
+
+    &:hover {
+    background-color: variables.$brand-light-green;
+    }
+  }
+}
+
+.button-icon {
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  &--primary {
+    padding: 10px;
+    font-size: 16px;
+    margin-right: 10px;
+    color: variables.$brand-dark-green-50;
+
+    &:hover {
+      color: variables.$brand-dark-green;
+    }
+  }
+
+  &--secondary {
+    background-color: transparent;
+    font-size: 16px;
+    color: variables.$brand-dark-green-50;
+
+    &:hover {
+      color: variables.$brand-dark-green;
+    }
+  }
+  
+}

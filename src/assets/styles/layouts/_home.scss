@@ -1,0 +1,223 @@
+@use "../variables";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.container-display {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  margin-bottom: 50px;
+
+  &__div {
+    position: absolute;
+    top: 170px;
+    left: 200px;
+    z-index: 2;
+
+    @media (max-width: variables.$max-width) {
+      top: 80px;
+      left: 40px;
+    }
+  }
+
+  &__overlay {
+    width: 100%;
+    height: 100vh;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      white 5%, 
+      rgba(variables.$brand-darkest-green, 0.7) 55%
+      );
+    z-index: 1;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__title {
+    @include variables.text-display;
+    color: white;
+    inline-size: 780px;
+    margin-top: 0;
+    margin-bottom: 30px;
+
+    @media (max-width: variables.$max-width) {
+      inline-size: 500px;
+    }
+
+    @media (max-width: variables.$min-width) {
+      inline-size: 300px;
+    }
+  }
+
+  &__heading {
+    @include variables.text-title-body;
+    color: variables.$brand-light-green;
+    font-size: 20px;
+    margin: 0;
+
+    @media (max-width: variables.$min-width) {
+      font-size: 16px;
+    }
+  }
+
+  &__text {
+    @include variables.text-body;
+    inline-size: 500px;
+
+    @media (max-width: variables.$min-width) {
+      inline-size: 280px;
+    }
+  }
+}
+
+.container-body {
+  padding-inline: 200px;
+
+  @media (max-width: variables.$max-width) {
+    padding-inline: 40px;
+  }
+}
+
+
+
+
+
+.grid-card {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  grid-auto-rows: minmax(180px, auto);
+  margin-bottom: 160px;
+  gap: 80px;
+}
+
+.grid-card--secondary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+  grid-auto-rows: minmax(180px, auto);
+  margin-bottom: 160px;
+  row-gap: 80px;
+
+  @media (max-width: variables.$min-width) {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  }
+}
+
+
+
+
+
+.container--flex-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.container--flex-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.container-card-travel {
+  display: flex;
+  justify-content: end;
+}
+
+
+
+
+
+.section__heading {
+  @include variables.text-title-body;
+  font-size: 20px;
+  color: variables.$brand-dark-green;
+  margin-bottom: 10px;
+}
+
+.section__title {
+  @include variables.text-title;
+  font-size: 40px;
+  margin-top: 0;
+  margin-bottom: 60px;
+}
+
+.section__text {
+  @include variables.text-body;
+  margin-bottom: 160px;
+}
+
+
+
+
+
+.carousel {
+
+  &__container {
+    width: 100%;
+    overflow: hidden;
+    margin-bottom: 160px;
+  }
+
+  &__track {
+    display: flex;
+    width: max-content;
+    animation: scroll 20s linear infinite;
+
+    @keyframes scroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+  }
+
+  &__card {
+    width: auto;
+    height: 200px;
+    color: white;
+    margin-right: 30px;
+    border-radius: 20px;
+
+    img {
+      height: 100%;
+      width: auto;
+      object-fit: contain;
+      border-radius: 20px;
+    }
+  }
+
+  }
+  
+
+
+
+
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  background-color: variables.$brand-dark-green;
+  padding-block: 20px;
+  color: white;
+  font-family: variables.$font-family-body;
+  font-size: 10px;
+  font-weight: variables.$text-weight-regular;
+
+  @media (max-width: variables.$min-width) {
+    flex-direction: column;
+  }
+}

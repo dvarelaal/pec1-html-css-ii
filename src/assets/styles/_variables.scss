@@ -1,0 +1,61 @@
+@use "sass:color";
+
+$font-family-display: "Tahoma", sans-serif;
+$font-family-body: "Poppins", sans-serif;
+
+$text-display-size: 70px;
+$text-title-size: 25px;
+$text-body-size: 16px;
+$text-link-size: 14px;
+$text-weight-bold: 700;
+$text-weight-semibold: 600;
+$text-weight-medium: 500;
+$text-weight-regular: 400;
+
+$brand-light-green: rgb(99, 202, 92);
+$brand-dark-green: rgb(53, 102, 21);
+$brand-darkest-green: rgb(18, 36, 6);
+$brand-dark-green-50: color.scale($brand-dark-green, $alpha: -50%);
+$brand-grey: rgb(140, 140, 140);
+$brand-light-grey: rgb(185, 185, 185);
+
+$min-width: 576px;
+$max-width: 1100px;
+
+
+@mixin text-display {
+  font-family: $font-family-display;
+  font-size: $text-display-size;
+  font-weight: $text-weight-bold;
+
+  @media (max-width: $max-width) {
+    font-size: 50px;
+  }
+
+  @media (max-width: $min-width) {
+    font-size: 40px;
+    }
+}
+
+@mixin text-title {
+  font-family: $font-family-display;
+  font-weight: $text-weight-bold;
+}
+
+@mixin text-title-body {
+  font-family: $font-family-body;
+  font-weight: $text-weight-semibold;
+}
+
+@mixin text-body {
+  font-family: $font-family-body;
+  font-size: $text-body-size;
+  font-weight: $text-weight-regular;
+}
+
+@mixin text-link {
+  font-family: $font-family-body;
+  font-size: $text-link-size;
+  font-weight: $text-weight-semibold;
+  text-decoration: none;
+}
